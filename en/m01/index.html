@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01 What cybersecurity protects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, clear, hands-on; channel brand leads (dark night + cyan from the course videos)
+   IDEA a training case file: Faro's dossier, evidence on the desk, worksheets with hints and answers behind a flap
+   PICTURE three overlapping CIA circles with a lock; the outer ring fills as the learner completes activities
+   COLOUR deep night ground, cyan accent, green for "checked", amber only for warnings
+   TYPE Inter Tight for titles + Inter for text, JetBrains Mono only inside mock screens and timestamps
+   LAYOUT laptop: title + progress left, emblem right, then full-width bands; phone: title, emblem, nav, bands stacked */
+/* File: index.html - Module 01 interactive learning page (ES/EN). Learner content lives in DATA inside the script. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fa,#060a14);--bg2:light-dark(#e7edf5,#0a1222);--panel:light-dark(#ffffff,#0e1729);--line:light-dark(#d3dce8,#1f2c44);
+--ink:light-dark(#0b1220,#e8eef6);--mut:light-dark(#4a5a70,#93a3b8);--cy:light-dark(#0e7490,#22d3ee);--cyb:light-dark(#cff3fa,#0b3141);
+--gr:light-dark(#047857,#34d399);--grb:light-dark(#d5f5e8,#0b3127);--am:light-dark(#92400e,#fbbf24);--amb:light-dark(#fdf0d2,#33270b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:8px 0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--mut);margin-bottom:18px}
+.brand i{width:18px;height:18px;border:3px solid var(--cy);border-radius:5px;display:inline-block}
+.meter{margin-top:22px;max-width:520px}
+.meter .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .5s}
+.meter ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px;font-size:15px}
+.meter li::before{content:"○ ";color:var(--mut)}
+.meter li.ok::before{content:"● ";color:var(--gr)}
+.lang{display:flex;gap:6px;margin-top:18px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--cy)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+button.on,button.pri{background:var(--cy);color:var(--bg);border-color:var(--cy)}
+.emb{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.emb svg{width:100%;height:100%}
+.spin{transform-origin:200px 200px;animation:sp 40s linear infinite}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.meter .bar b{transition:none}}
+@keyframes sp{to{transform:rotate(360deg)}}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover{background:var(--cyb)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.note{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--cyb);color:var(--cy)}
+.warn{background:var(--amb);color:var(--am);border-radius:10px;padding:10px 14px;font-size:15px}
+.okm{background:var(--grb);color:var(--gr);border-radius:10px;padding:10px 14px;font-size:15px}
+.err{border-left:3px solid var(--am);padding-left:12px;color:var(--mut);font-size:15px}
+.err b{color:var(--am)}
+.ppl{display:grid;gap:10px}
+.ppl div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--cyb);color:var(--cy)}
+ol.rules{padding-left:20px;margin:6px 0}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lessons .card h3{margin:8px 0}
+.ts{font:500 14px "JetBrains Mono",monospace;color:var(--cy)}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--cy);color:var(--bg)}
+.screen{border-radius:16px;border:1px solid var(--line);background:#0b1220;color:#e2e8f0;padding:16px;font-size:15px;box-shadow:0 1px 0 var(--line)}
+.screen .bar{font:500 13px "JetBrains Mono",monospace;color:#94a3b8;display:flex;justify-content:space-between;margin-bottom:12px}
+.screen .big{font-weight:700;font-size:17px;color:#fff}
+.screen .red{color:#fca5a5}
+.screen .sms{background:#1e293b;border-radius:14px 14px 14px 4px;padding:12px 14px;margin-top:6px}
+.screen .lnk{color:#7dd3fc;text-decoration:underline;overflow-wrap:anywhere}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt td,.vt th{padding:8px;border-bottom:1px solid #243049;text-align:left}
+.vt td.n{text-align:right;white-space:nowrap}
+.vt tr.hl td{background:#0b3141}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(min-width:901px){.case>div:first-child{position:sticky;top:80px}}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-child{border-top:0;padding-top:0}
+.q label{font-weight:700;display:block;margin-bottom:6px}
+textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.reveal{margin-top:10px;display:grid;gap:8px}
+.sort{display:grid;gap:10px}
+.sort .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sort .fb{grid-column:1/-1;font-size:15px}
+.sort .it.good{border-color:var(--gr)}
+.sort .it.bad{border-color:var(--am)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--cy)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;height:auto}
+.opt.good{border-color:var(--gr);background:var(--grb)}
+.opt.bad{border-color:var(--am);background:var(--amb)}
+.scroll{overflow-x:auto}
+table.map{width:100%;border-collapse:collapse}
+table.map th,table.map td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.lessons,.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top,.grid2,.lessons,.grid3{grid-template-columns:minmax(0,1fr)}.emb{max-width:260px;order:-1}table.map{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700}}
+</style></head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <div class="brand"><i></i><span id="brandTxt"></span></div>
+    <h1 id="h1"></h1>
+    <p class="lead" id="intro"></p>
+    <div class="lang" role="group" aria-label="Language"><button id="bES">Español</button><button id="bEN">English</button></div>
+    <div class="meter"><div class="bar"><b id="pbar"></b></div><ul id="plist"></ul></div>
+  </div>
+  <div class="emb" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="186" fill="none" stroke="var(--cy)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 9" class="spin"/>
+      <circle cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="10"/>
+      <circle id="ring" cx="200" cy="200" r="160" fill="none" stroke="var(--gr)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 200 200)" stroke-dasharray="0 1006"/>
+      <g font-family="Inter Tight,Inter,sans-serif" font-weight="800" text-anchor="middle">
+        <circle cx="200" cy="148" r="62" fill="var(--cyb)" fill-opacity=".85" stroke="var(--cy)" stroke-width="3"/>
+        <circle cx="158" cy="222" r="62" fill="var(--grb)" fill-opacity=".85" stroke="var(--gr)" stroke-width="3"/>
+        <circle cx="242" cy="222" r="62" fill="var(--amb)" fill-opacity=".85" stroke="var(--am)" stroke-width="3"/>
+        <text x="200" y="132" font-size="30" fill="var(--cy)">C</text>
+        <text x="138" y="238" font-size="30" fill="var(--gr)">I</text>
+        <text x="262" y="238" font-size="30" fill="var(--am)">A</text>
+        <circle cx="200" cy="200" r="16" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M193 199 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="191" y="198" width="18" height="12" rx="2" fill="var(--ink)"/>
+      </g>
+      <text id="pct" x="200" y="356" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="800" font-size="22" fill="var(--ink)"></text>
+    </svg>
+  </div>
+</div></header>
+<nav class="scroll" id="nav"></nav>
+<main id="app"></main>
+<footer class="band alt"><div class="wrap"><p id="foot"></p><p><a href="../index.html" style="color:var(--cy);font-weight:600">← Course map</a></p></div></footer>
+<script>
+{
+/* File: M01 interactive guide (ES/EN). All learner content lives in DATA; render() rebuilds the page on language change. */
+const E=(es,en)=>({es,en});
+const DATA={
+brand:E("Módulo 01 · Comprender","Module 01 · Understand"),
+h1:E("Qué protege la ciberseguridad: activos y tres propiedades","What cybersecurity protects: assets and three properties"),
+intro:E("Guía práctica del video del Módulo 01. Con el caso ficticio de Alex en Faro vas a inventariar activos, reconocer qué propiedad se afecta en cada falla y elegir una medida diciendo también qué no resuelve. Los laboratorios son de opción múltiple y de verdadero o falso, y cada uno empieza con un ejemplo resuelto.","Hands-on guide for the Module 01 video. With Alex's fictional case at Faro you will inventory assets, recognize which property each failure affects and choose a measure while stating what it does not solve. The labs are multiple choice and true or false, and each one starts with a worked example."),
+nav:[["temas",E("Temas","Topics")],["lab-a",E("Lab L01A","Lab L01A")],["prop",E("¿Qué propiedad?","Which property?")],["lab-b",E("Lab L01B","Lab L01B")],["quiz",E("Autoevaluación","Self-check")],["pro",E("Conexión profesional","Professional link")]],
+prog:[["la",E("L01A: todas las preguntas respondidas","L01A: all questions answered")],["fs",E("¿Qué propiedad? completado","Which property? completed")],["lb",E("L01B: casos B y C respondidos","L01B: cases B and C answered")],["qz",E("Autoevaluación terminada","Self-check finished")]],
+errW:E("Error frecuente","Common mistake"),
+topicsT:E("Los cuatro temas del video","The four topics in the video"),
+topicsL:E("Cada tarjeta resume la idea clave y el error que más se repite. El video del Módulo 01 resuelve un ejemplo de cada laboratorio; aquí respondes el resto con preguntas cerradas.","Each card sums up the key idea and the most common mistake. The Module 01 video solves one example of each lab; here you answer the rest with closed questions."),
+topics:[
+ ["T1",E("¿Qué estás protegiendo?","What are you protecting?"),E("La ciberseguridad protege información, sistemas y servicios frente a accesos, cambios o interrupciones indebidos. Toda actividad depende de varios activos a la vez.","Cybersecurity protects information, systems and services against improper access, change or disruption. Every activity depends on several assets at once."),E("Confundir la cuenta con el servicio. La cuenta identifica a Alex; el correo es el servicio que transporta el mensaje.","Confusing the account with the service. The account identifies Alex; email is the service that carries the message.")],
+ ["T2",E("Seguro, ¿en qué sentido?","Secure in what sense?"),E("Confidencialidad: quién puede leer. Integridad: si el contenido es correcto. Disponibilidad: si puedes usarlo a tiempo.","Confidentiality: who can read it. Integrity: whether the content is correct. Availability: whether you can use it in time."),E("Pensar que un archivo privado y correcto ya está seguro. Si no abre a la hora de entrega, falla la disponibilidad.","Thinking a private, correct file is already secure. If it won't open at delivery time, availability fails.")],
+ ["T3",E("Un riesgo necesita contexto","Risk needs context"),E("Describe qué tiene valor, qué podría pasar y qué consecuencia tendría. Amenaza y vulnerabilidad no son lo mismo.","Describe what has value, what could happen and what the consequence would be. Threat and vulnerability are not the same."),E("Decir «me pueden hackear» sin activo, debilidad ni consecuencia; o tomar lo posible como confirmado.","Saying “I could be hacked” with no asset, weakness or consequence; or treating the possible as confirmed.")],
+ ["T4",E("La medida debe encajar","The measure must fit"),E("Un control modifica un riesgo: previene, detecta o ayuda a recuperar. Después de aplicarlo queda riesgo residual.","A control modifies a risk: it prevents, detects or helps recover. After applying it, residual risk remains."),E("Proponer una copia de respaldo para un problema de confidencialidad.","Proposing a backup for a confidentiality problem.")]
+],
+labA:{
+ title:E("Lab L01A · Inventario de cinco activos","Lab L01A · Five-asset inventory"),
+ lead:E("Unos 15 minutos. No necesitas instalar nada: solo leer y elegir.","About 15 minutes. Nothing to install: just read and choose."),
+ howT:E("Qué vas a hacer","What you will do"),
+ how:[
+  [E("Objetivo","Goal"),E("Aprender a ver de qué depende una actividad: qué activos la sostienen y qué pasaría si cada uno falla.","Learn to see what an activity depends on: which assets support it and what would happen if each one fails.")],
+  [E("La situación","The scenario"),E("Alex trabaja en Faro (empresa ficticia). Hoy debe entregar un informe privado a Lucía antes de las 17:00. Para lograrlo usa cinco activos: el informe (el archivo), su cuenta de correo, su portátil, el servicio de correo de la empresa y una carpeta compartida.","Alex works at Faro (a fictional company). Today Alex must deliver a private report to Lucía before 17:00. To do it, Alex uses five assets: the report (the file), an email account, a laptop, the company mail service and a shared folder.")],
+  [E("Conceptos que necesitas","Concepts you need"),E("Activo: algo de valor que sostiene la actividad. Tipos: información, identidad (cuenta), dispositivo, servicio y almacenamiento. Confidencialidad: que solo lo lean personas autorizadas. Integridad: que el contenido sea correcto. Disponibilidad: que se pueda usar cuando hace falta.","Asset: something of value that supports the activity. Types: information, identity (account), device, service and storage. Confidentiality: only authorized people can read it. Integrity: the content is correct. Availability: it can be used when needed.")],
+  [E("Cómo trabajar","How to work"),E("1) Lee el ejemplo resuelto: muestra cómo se razona. 2) Responde las 10 preguntas en orden. 3) Al elegir, la respuesta queda fija y aparece la explicación de todas las opciones: léela aunque hayas acertado. 4) Al final verás tu puntaje; puedes reiniciar el laboratorio.","1) Read the worked example: it shows the reasoning. 2) Answer the 10 questions in order. 3) Once you choose, the answer locks and the explanation of every option appears: read it even if you got it right. 4) At the end you will see your score; you can reset the lab.")]
+ ],
+ exT:E("Ejemplo resuelto · dos filas del inventario","Worked example · two inventory rows"),
+ exL:E("Así se resolvieron en el video el informe y la cuenta de correo. La respuesta correcta ya está marcada.","This is how the video solved the report and the email account. The correct answer is already marked."),
+ example:[
+  {k:"mc",q:E("¿Qué tipo de activo es el informe?","What type of asset is the report?"),o:[E("Información","Information"),E("Dispositivo","Device"),E("Servicio","Service")],ok:0,
+   why:E("El informe es un archivo con el trabajo de Alex: su valor está en lo que dice. Por eso es información. Si se pierde, no hay entrega (disponibilidad); si una cifra cambia sin permiso, deja de ser correcto (integridad); si lo lee alguien sin permiso, se rompe la confidencialidad.","The report is a file with Alex's work: its value is in what it says. That makes it information. If it is lost, there is no delivery (availability); if a figure changes without permission, it is no longer correct (integrity); if someone without permission reads it, confidentiality is broken."),
+   no:[E("",""),E("Un dispositivo es un equipo físico, como el portátil. El informe vive dentro de un dispositivo, pero no lo es.","A device is physical equipment, like the laptop. The report lives on a device, but it is not one."),E("Un servicio hace algo para ti, como el correo que transporta mensajes. El informe no hace nada: contiene datos.","A service does something for you, like email carrying messages. The report does nothing: it holds data.")]},
+  {k:"mc",q:E("¿Quién usa la cuenta de correo y quién la administra?","Who uses the email account and who administers it?"),o:[E("Alex la usa y también la administra","Alex uses it and also administers it"),E("Alex la usa; Soporte la administra","Alex uses it; Support administers it"),E("Lucía la usa; Alex la administra","Lucía uses it; Alex administers it")],ok:1,
+   why:E("La cuenta es una identidad con permisos: Alex la usa para enviar, pero quien la crea, la bloquea o restablece la contraseña es Soporte. Saber quién la administra te dice a quién acudir si falla.","The account is an identity with permissions: Alex uses it to send, but Support creates it, locks it or resets the password. Knowing who administers it tells you who to go to if it fails."),
+   no:[E("Alex no puede crear cuentas ni cambiar sus permisos; eso lo hace Soporte.","Alex cannot create accounts or change their permissions; Support does that."),E("",""),E("Lucía recibe el informe; no usa la cuenta de Alex.","Lucía receives the report; she does not use Alex's account.")]},
+  {k:"tf",q:E("La cuenta de correo y el servicio de correo son el mismo activo.","The email account and the mail service are the same asset."),ok:false,
+   why:E("Falso. La cuenta identifica a Alex (quién eres). El servicio transporta el mensaje (lo que hace el trabajo). Pueden fallar por separado: si el servicio cae, una contraseña correcta no ayuda; si la cuenta se bloquea, el servicio sigue funcionando para los demás. Por eso van en filas distintas del inventario.","False. The account identifies Alex (who you are). The service carries the message (what does the work). They can fail separately: if the service is down, a correct password doesn't help; if the account is locked, the service still works for others. That is why they are separate inventory rows.")}
+ ],
+ youT:E("Tu turno · 10 preguntas","Your turn · 10 questions"),
+ qs:[
+  {k:"mc",q:E("¿Cuál es la actividad bien escrita para empezar el inventario?","Which activity is written correctly to start the inventory?"),o:[E("Usar la computadora","Use the computer"),E("Entregar el informe a Lucía antes de las 17:00","Deliver the report to Lucía before 17:00"),E("Mandar correos","Send emails")],ok:1,
+   why:E("Un inventario empieza por la actividad que hay que cumplir, con su resultado y su hora límite. La hora importa porque cambia qué falla es más grave: a las 16:50, que algo no funcione pesa más que a las 9:00.","An inventory starts with the activity to be done, with its result and its deadline. The deadline matters because it changes which failure is worse: at 16:50, something not working weighs more than at 9:00."),
+   no:[E("Habla de la herramienta, no de lo que hay que lograr. Con esto no sabes qué activos importan.","It names the tool, not what must be achieved. It doesn't tell you which assets matter."),E("",""),E("Es demasiado general: no dice qué se entrega, a quién ni para cuándo.","Too general: it doesn't say what is delivered, to whom, or by when.")]},
+  {k:"mc",q:E("¿Qué tipo de activo es el portátil de Alex?","What type of asset is Alex's laptop?"),o:[E("Información","Information"),E("Dispositivo","Device"),E("Identidad","Identity")],ok:1,
+   why:E("Es un equipo físico que permite abrir, editar y enviar el informe: un dispositivo. Su valor no está en el aparato, sino en que permite hacer la actividad.","It is physical equipment that lets Alex open, edit and send the report: a device. Its value is not in the hardware, but in letting the activity happen."),
+   no:[E("La información es lo que está guardado (el informe), no el equipo que la guarda.","Information is what is stored (the report), not the equipment storing it."),E("",""),E("Una identidad es una cuenta que dice quién eres, como la cuenta de correo.","An identity is an account that says who you are, like the email account.")]},
+  {k:"mc",ctx:E("A las 16:50 el portátil no enciende y no hay otro equipo autorizado.","At 16:50 the laptop won't start and there is no other authorized device."),q:E("¿Qué propiedad se afecta?","Which property is affected?"),o:[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],ok:2,
+   why:E("El informe sigue siendo privado y correcto, pero Alex no puede usarlo a tiempo para entregarlo. «No se puede usar cuando hace falta» es la definición de un problema de disponibilidad.","The report is still private and correct, but Alex cannot use it in time to deliver it. “It can't be used when needed” is exactly an availability problem."),
+   no:[E("Nadie leyó el informe sin permiso: sigue igual de privado.","Nobody read the report without permission: it is still private."),E("Nada cambió el contenido: las cifras siguen siendo correctas.","Nothing changed the content: the figures are still correct."),E("","")]},
+  {k:"mc",q:E("¿Quién opera el servicio de correo de la empresa?","Who runs the company mail service?"),o:[E("Alex","Alex"),E("Soporte; Alex depende de él","Support; Alex depends on it"),E("Lucía","Lucía")],ok:1,
+   why:E("Alex usa el servicio, pero no lo controla: lo opera Soporte. Esto importa porque Alex depende de un activo que no puede arreglar por su cuenta; si falla, necesita a Soporte o un plan alternativo.","Alex uses the service but does not control it: Support runs it. This matters because Alex depends on an asset Alex can't fix alone; if it fails, Alex needs Support or a backup plan."),
+   no:[E("Alex solo lo usa. No puede reiniciarlo ni repararlo.","Alex only uses it. Alex can't restart or repair it."),E("",""),E("Lucía solo recibe el informe; no tiene relación con operar el servicio.","Lucía only receives the report; she has nothing to do with running the service.")]},
+  {k:"tf",q:E("Si el servicio de correo está caído, una contraseña correcta permite enviar el informe.","If the mail service is down, a correct password lets Alex send the report."),ok:false,
+   why:E("Falso. La contraseña solo prueba quién eres ante la cuenta. Si el servicio que transporta los mensajes no funciona, nada sale, aunque la cuenta esté perfecta. Son activos distintos y fallan por separado.","False. The password only proves who you are to the account. If the service that carries messages is down, nothing goes out, even with a perfect account. They are separate assets that fail separately.")},
+  {k:"mc",ctx:E("La carpeta compartida permite el acceso a «cualquier persona con el enlace».","The shared folder allows access to “anyone with the link”."),q:E("¿Qué propiedad está en riesgo?","Which property is at risk?"),o:[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],ok:0,
+   why:E("Con permisos tan amplios, alguien que no debería podría abrir y leer el informe privado. El riesgo principal es que lo lean personas no autorizadas: confidencialidad. Ojo: es un riesgo, no un hecho; nadie ha confirmado que alguien lo abrió.","With such broad permissions, someone who shouldn't could open and read the private report. The main risk is unauthorized people reading it: confidentiality. Note: it's a risk, not a fact; nobody has confirmed anyone opened it."),
+   no:[E("",""),E("El permiso es de lector: permite leer, no editar. El contenido no cambia por eso.","The permission is viewer: it allows reading, not editing. The content doesn't change because of it."),E("Permisos amplios no impiden usar el archivo; al contrario, más gente puede abrirlo.","Broad permissions don't stop the file from being used; if anything, more people can open it.")]},
+  {k:"tf",q:E("Que la carpeta esté en la nube significa que es segura.","The folder being in the cloud means it is secure."),ok:false,
+   why:E("Falso. «En la nube» solo dice dónde se guarda, no quién puede abrirla. La seguridad depende de los permisos: quién tiene acceso y con qué nivel. Por eso siempre se revisan los permisos de una carpeta compartida.","False. “In the cloud” only says where it is stored, not who can open it. Security depends on permissions: who has access, and at what level. That is why the permissions of a shared folder are always checked.")},
+  {k:"mc",q:E("¿Cuál es una dependencia bien escrita?","Which dependency is written correctly?"),o:[E("Todo depende de internet","Everything depends on the internet"),E("Alex necesita la cuenta de correo para usar el servicio de correo","Alex needs the email account to use the mail service"),E("El informe es importante","The report is important")],ok:1,
+   why:E("Una dependencia útil sigue la forma «____ necesita ____ para ____»: dice qué depende de qué y para qué. Así sabes que si la cuenta falla, Alex no podrá usar el servicio, aunque el servicio funcione.","A useful dependency follows the form “____ needs ____ to ____”: it says what depends on what, and for what. So you know that if the account fails, Alex can't use the service even if the service works."),
+   no:[E("Es cierto pero demasiado general: no ayuda a decidir qué revisar ni qué proteger.","True but too general: it doesn't help decide what to check or protect."),E("",""),E("No es una dependencia: no dice qué necesita a qué.","It isn't a dependency: it doesn't say what needs what.")]},
+  {k:"mc",q:E("¿Cuál es una consecuencia concreta para el inventario?","Which one is a concrete consequence for the inventory?"),o:[E("El informe es importante","The report is important"),E("Sería malo perderlo","It would be bad to lose it"),E("Si el informe no está disponible a las 17:00, no hay entrega","If the report isn't available at 17:00, there is no delivery")],ok:2,
+   why:E("Una consecuencia concreta dice qué deja de pasar y cuándo. «No hay entrega a las 17:00» se puede comprobar y te ayuda a comparar riesgos.","A concrete consequence says what stops happening, and when. “No delivery at 17:00” can be checked and helps you compare risks."),
+   no:[E("«Importante» es una opinión, no una consecuencia.","“Important” is an opinion, not a consequence."),E("Es vago: no dice qué se pierde ni cuándo.","Vague: it doesn't say what is lost or when."),E("","")]},
+  {k:"tf",q:E("Para decidir qué revisar primero se usan el impacto y la urgencia, y puede haber más de un orden válido.","To decide what to check first you use impact and urgency, and there can be more than one valid order."),ok:true,
+   why:E("Verdadero. A minutos de la entrega, confirmar que el informe correcto está accesible es una buena primera revisión. Revisar primero los permisos de la carpeta también es válido si hay señales de que se expuso. Lo que se evalúa es que expliques tu razón, no un único orden.","True. Minutes before delivery, confirming the correct report is accessible is a good first check. Checking the folder permissions first is also valid if there are signs it was exposed. What counts is explaining your reason, not one fixed order.")}
+ ]
+},
+fs:{
+ title:E("¿Qué propiedad se afecta?","Which property is affected?"),
+ lead:E("Elige la propiedad directamente afectada en cada situación. Cada respuesta explica por qué.","Pick the property directly affected in each situation. Every answer explains why."),
+ opts:[["c",E("Confidencialidad","Confidentiality")],["i",E("Integridad","Integrity")],["a",E("Disponibilidad","Availability")]],
+ items:[
+  ["c",E("Un proveedor recibe por error una copia del informe privado y la abre.","A supplier receives a copy of the private report by mistake and opens it."),E("Alguien sin autorización leyó la información.","Someone without authorization read the information.")],
+  ["a",E("A las 16:50 el portátil de Alex no enciende y no hay otro equipo autorizado.","At 16:50 Alex's laptop will not start and there is no other authorized device."),E("La información sigue correcta y privada, pero no se puede usar a tiempo.","The information is still correct and private, but cannot be used in time.")],
+  ["i",E("Alguien borra una fila de la tabla de clientes sin autorización.","Someone deletes a row from the client table without authorization."),E("La destrucción indebida también afecta la integridad, no solo el cambio de cifras.","Improper destruction also affects integrity, not only changed figures.")],
+  ["c",E("La carpeta compartida queda abierta a «cualquier persona con el enlace» y alguien externo abre el informe.","The shared folder is open to “anyone with the link” and an outsider opens the report."),E("El acceso de una persona no autorizada afecta la confidencialidad.","Access by an unauthorized person affects confidentiality.")],
+  ["a",E("El servicio de correo está caído durante la hora de entrega.","The mail service is down during the delivery window."),E("El informe está bien, pero no llega cuando hace falta.","The report is fine, but it does not arrive when needed.")],
+  ["i",E("El total del informe dice 21 aunque nadie autorizó cambiar el 12.","The report total says 21 although nobody authorized changing the 12."),E("El contenido ya no es correcto.","The content is no longer correct.")]
+ ],
+ done:E("Completaste la clasificación.","You finished the classification.")
+},
+labB:{
+ title:E("Lab L01B · Tres fallas distintas","Lab L01B · Three different failures"),
+ lead:E("Unos 15 minutos. Tres casos independientes: lo que pasa en uno no pasó en los otros.","About 15 minutes. Three independent cases: what happens in one did not happen in the others."),
+ howT:E("Qué vas a hacer","What you will do"),
+ how:[
+  [E("Objetivo","Goal"),E("Ante una falla, separar lo que está confirmado de lo que suponemos, nombrar la propiedad afectada y elegir una medida diciendo también qué no resuelve.","Faced with a failure, separate what is confirmed from what we assume, name the affected property, and choose a measure while saying what it does not solve.")],
+  [E("La situación","The scenario"),E("Seguimos con Alex y su informe para Lucía. Cada caso muestra una pantalla de evidencia: el panel de la carpeta, el historial de versiones o la página de estado del servicio.","We continue with Alex and the report for Lucía. Each case shows an evidence screen: the folder panel, the version history, or the service status page.")],
+  [E("Los cuatro pasos de cada caso","The four steps of each case"),E("1) Hecho confirmado: solo lo que muestra la pantalla, sin suponer más. 2) Propiedad afectada: confidencialidad, integridad o disponibilidad. 3) Medida: la que encaja con esa propiedad. 4) Límite: qué no resuelve la medida.","1) Confirmed fact: only what the screen shows, assuming nothing more. 2) Affected property: confidentiality, integrity or availability. 3) Measure: the one that fits that property. 4) Limit: what the measure does not solve.")],
+  [E("Cómo trabajar","How to work"),E("1) Lee el Caso A resuelto: sigue los cuatro pasos. 2) Abre el Caso B, mira su pantalla y responde. 3) Haz lo mismo con el Caso C. 4) Lee la explicación de cada opción, también de las que no elegiste.","1) Read the solved Case A: it follows the four steps. 2) Open Case B, look at its screen and answer. 3) Do the same with Case C. 4) Read the explanation of every option, including the ones you didn't pick.")]
+ ],
+ exT:E("Ejemplo resuelto · Caso A · Leído sin autorización","Worked example · Case A · Read without authorization"),
+ exL:E("Alex compartió el informe con un enlace. Mira el panel de la carpeta: el acceso general y la actividad.","Alex shared the report with a link. Look at the folder panel: the general access and the activity."),
+ example:[
+  {k:"mc",q:E("Paso 1 · ¿Qué hecho está confirmado por la pantalla?","Step 1 · Which fact does the screen confirm?"),o:[E("Una persona externa abrió una copia del informe","An outside person opened a copy of the report"),E("Alguien modificó el informe","Someone changed the report"),E("El informe se borró","The report was deleted")],ok:0,
+   why:E("La línea de actividad dice que un lector externo abrió el archivo a las 15:12. Eso es todo lo que la evidencia muestra. El original sigue ahí, correcto y accesible.","The activity line says an external viewer opened the file at 15:12. That is all the evidence shows. The original is still there, correct and accessible."),
+   no:[E("",""),E("El permiso es de lector y no hay ninguna versión nueva: suponer un cambio es inventar.","The permission is viewer and there's no new version: assuming a change is making it up."),E("El archivo sigue en la carpeta; nada indica que se borró.","The file is still in the folder; nothing says it was deleted.")]},
+  {k:"mc",q:E("Paso 2 · ¿Qué propiedad se afectó?","Step 2 · Which property was affected?"),o:[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],ok:0,
+   why:E("Una persona sin autorización leyó un informe privado. Que lo lea quien no debe es, justamente, un problema de confidencialidad.","An unauthorized person read a private report. Being read by someone who shouldn't is exactly a confidentiality problem."),
+   no:[E("",""),E("El contenido no cambió: sigue siendo correcto.","The content didn't change: it is still correct."),E("El informe se puede abrir y entregar sin problema.","The report can still be opened and delivered.")]},
+  {k:"mc",q:E("Paso 3 · ¿Qué medida encaja?","Step 3 · Which measure fits?"),o:[E("Hacer una copia de respaldo","Make a backup"),E("Limitar el acceso a personas concretas y verificar destinatarios antes de compartir","Limit access to named people and verify recipients before sharing"),E("Cambiar de portátil","Replace the laptop")],ok:1,
+   why:E("El problema fue quién pudo leer, así que la medida debe controlar quién lee: quitar «cualquier persona con el enlace», dejar solo a Lucía y revisar a quién se comparte. Es una medida preventiva de confidencialidad.","The problem was who could read, so the measure must control who reads: remove “anyone with the link”, leave only Lucía and check who you share with. It is a preventive confidentiality measure."),
+   no:[E("Un respaldo sirve si pierdes el archivo (disponibilidad). No impide que alguien lo lea.","A backup helps if you lose the file (availability). It doesn't stop anyone reading it."),E("",""),E("El portátil no tuvo nada que ver: el acceso fue por el enlace.","The laptop had nothing to do with it: access was through the link.")]},
+  {k:"tf",q:E("Paso 4 · Quitar el acceso hoy borra la copia que esa persona ya abrió o descargó.","Step 4 · Removing access today deletes the copy that person already opened or downloaded."),ok:false,
+   why:E("Falso, y este es el límite de la medida: lo que ya se leyó o se descargó no se puede «desleer». Cerrar el enlace evita nuevos accesos, pero no recupera lo que ya salió. Nombrar este límite es parte de una buena respuesta.","False, and this is the measure's limit: what was already read or downloaded can't be “unread”. Closing the link prevents new access but doesn't recover what already went out. Naming this limit is part of a good answer.")}
+ ],
+ youT:E("Tu turno · Casos B y C","Your turn · Cases B and C"),
+ cases:[
+  {name:E("Caso B · 12 cambió a 21","Case B · 12 became 21"),kind:"versions",ctx:E("El equipo revisa el historial de versiones del informe. Fíjate en la versión v4: hora, cuenta y cambio.","The team reviews the report's version history. Look at version v4: time, account and change."),
+   qs:[
+    {k:"mc",q:E("Paso 1 · ¿Qué hecho está confirmado por el historial?","Step 1 · Which fact does the history confirm?"),o:[E("La cifra pasó de 12 a 21 en la versión de las 14:05, hecha con la cuenta compartida «equipo»","The figure went from 12 to 21 in the 14:05 version, made with the shared “team” account"),E("Un compañero concreto cambió la cifra a propósito","A specific coworker changed the figure on purpose"),E("El archivo ya no abre","The file no longer opens")],ok:0,
+     why:E("El historial muestra tres datos: la hora (14:05), la cuenta («equipo») y el cambio (12 → 21). Eso es lo confirmado. No dice quién usaba la cuenta ni si fue a propósito.","The history shows three things: the time (14:05), the account (“team”) and the change (12 → 21). That is what's confirmed. It doesn't say who used the account or whether it was on purpose."),
+     no:[E("",""),E("Una cuenta compartida no identifica a una persona, y la intención no se puede ver en un historial.","A shared account doesn't identify a person, and intent can't be seen in a history."),E("El historial no muestra ningún problema para abrir el archivo.","The history shows no problem opening the file.")]},
+    {k:"tf",q:E("La cuenta compartida «equipo» permite saber qué persona hizo el cambio.","The shared “team” account tells you which person made the change."),ok:false,
+     why:E("Falso. Varias personas usan la misma cuenta, así que el registro dice «equipo», no un nombre. Por eso las cuentas compartidas son un problema: no permiten rendir cuentas. Parte de la solución es eliminarla.","False. Several people use the same account, so the record says “team”, not a name. That is why shared accounts are a problem: they prevent accountability. Part of the fix is removing it.")},
+    {k:"mc",q:E("Paso 2 · ¿Qué propiedad se afectó?","Step 2 · Which property was affected?"),o:[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],ok:1,
+     why:E("El contenido cambió sin autorización: el informe ya no dice la verdad. Cuando la información deja de ser correcta, se afecta la integridad.","The content changed without authorization: the report no longer tells the truth. When information stops being correct, integrity is affected."),
+     no:[E("Nada indica que alguien sin permiso lo haya leído.","Nothing says someone without permission read it."),E("",""),E("El archivo sigue abriendo: se puede usar, solo que su contenido está mal.","The file still opens: it can be used, its content is just wrong.")]},
+    {k:"mc",q:E("Pasos 3 y 4 · ¿Qué medida encaja mejor?","Steps 3 and 4 · Which measure fits best?"),o:[E("Limitar quién puede editar, eliminar la cuenta compartida y restaurar la versión correcta después de confirmarla","Limit who can edit, remove the shared account and restore the correct version after confirming it"),E("Hacer una copia de respaldo nueva","Make a new backup"),E("Cambiar la contraseña del correo de Alex","Change Alex's email password")],ok:0,
+     why:E("Ataca el problema por tres lados: previene (menos gente puede editar), corrige la causa (sin cuenta compartida cada cambio tiene nombre) y recupera (vuelve la cifra correcta). Su límite: el historial no garantiza que todo quede registrado en todos los servicios.","It tackles the problem three ways: prevents (fewer people can edit), fixes the cause (without a shared account every change has a name) and recovers (the correct figure comes back). Its limit: history doesn't guarantee everything is logged on every service."),
+     no:[E("",""),E("Un respaldo nuevo guardaría el error (el 21). No evita que vuelva a pasar.","A new backup would save the error (the 21). It doesn't stop it happening again."),E("El cambio se hizo con la cuenta «equipo», no con el correo de Alex.","The change was made with the “team” account, not Alex's email.")]},
+    {k:"tf",q:E("Lo correcto es restaurar la versión más antigua sin revisar cuál es la válida.","The right move is to restore the oldest version without checking which one is valid."),ok:false,
+     why:E("Falso. La versión más antigua puede no tener cambios válidos que se hicieron después (por ejemplo, las conclusiones de la v3). Primero se confirma cuál es la versión correcta y luego se restaura.","False. The oldest version may lack valid later changes (for example, the conclusions in v3). First confirm which version is correct, then restore it.")}
+   ]},
+  {name:E("Caso C · Servicio caído","Case C · Service down"),kind:"status",ctx:E("Son las 16:45. Alex intenta enviar el informe y consulta la página de estado del servicio.","It is 16:45. Alex tries to send the report and checks the service status page."),
+   qs:[
+    {k:"mc",q:E("Paso 1 · ¿Qué hecho está confirmado por la página de estado?","Step 1 · Which fact does the status page confirm?"),o:[E("El envío de correo está interrumpido desde las 16:42; el informe sigue correcto","Mail sending has been down since 16:42; the report is still correct"),E("Hubo un ataque","There was an attack"),E("Alguien leyó el informe","Someone read the report")],ok:0,
+     why:E("La página dice que el envío está interrumpido desde las 16:42 y que la recepción funciona. No dice nada del informe, que sigue intacto.","The page says sending has been down since 16:42 and receiving works. It says nothing about the report, which is intact."),
+     no:[E("",""),E("La página no menciona un ataque. Una caída puede tener muchas causas.","The page doesn't mention an attack. An outage can have many causes."),E("No hay ninguna evidencia de que alguien haya leído el informe.","There's no evidence anyone read the report.")]},
+    {k:"tf",q:E("Si un servicio cae, hay que suponer que fue un ataque.","If a service goes down, you should assume it was an attack."),ok:false,
+     why:E("Falso. Posible no es confirmado. Una caída puede deberse a mantenimiento, una falla técnica o un error de configuración. Se actúa con lo que muestra la evidencia, sin inventar causas.","False. Possible is not confirmed. An outage can come from maintenance, a technical fault or a configuration error. You act on what the evidence shows, without inventing causes.")},
+    {k:"mc",q:E("Paso 2 · ¿Qué propiedad se afectó?","Step 2 · Which property was affected?"),o:[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],ok:2,
+     why:E("El informe es privado y correcto, pero no se puede enviar a tiempo porque el servicio no funciona. «No se puede usar cuando hace falta» es disponibilidad.","The report is private and correct, but it can't be sent in time because the service is down. “Can't be used when needed” is availability."),
+     no:[E("Nadie leyó nada sin permiso.","Nobody read anything without permission."),E("El contenido del informe no cambió.","The report's content didn't change."),E("","")]},
+    {k:"mc",q:E("Pasos 3 y 4 · ¿Qué medida encaja?","Steps 3 and 4 · Which measure fits?"),o:[E("Enviar el informe desde un correo personal","Send the report from a personal email"),E("Usar una vía alternativa autorizada y probada antes, como la carpeta compartida con permiso solo para Lucía","Use an authorized alternate route tested beforehand, such as the shared folder with access only for Lucía"),E("Esperar sin avisar a nadie","Wait without telling anyone")],ok:1,
+     why:E("Es una medida de recuperación: permite cumplir la entrega por otro camino aprobado por la empresa. Su límite: no repara el servicio de correo y solo funciona si se probó antes.","It's a recovery measure: it lets the delivery happen through another company-approved path. Its limit: it doesn't repair the mail service and only works if it was tested beforehand."),
+     no:[E("Saca un informe privado de los canales autorizados: resuelve la entrega pero crea un problema de confidencialidad.","It takes a private report outside authorized channels: it solves delivery but creates a confidentiality problem."),E("",""),E("No resuelve nada y Lucía no sabe que el informe no llegará.","It solves nothing, and Lucía doesn't know the report won't arrive.")]},
+    {k:"tf",q:E("Una vía alternativa conviene ensayarla antes de necesitarla.","An alternate route should be rehearsed before you need it."),ok:true,
+     why:E("Verdadero. Un plan escrito pero nunca probado suele fallar justo cuando hace falta. Se prueba con un archivo de ensayo: que se entregue por la vía alternativa y que Lucía pueda abrirlo.","True. A plan written down but never tested often fails exactly when needed. Test it with a practice file: check it gets delivered through the alternate route and that Lucía can open it.")}
+   ]}
+ ]
+},
+quiz:{
+ title:E("Autoevaluación","Self-check"),lead:E("Cinco preguntas. Cada respuesta explica por qué.","Five questions. Every answer explains why."),score:E("Resultado","Score"),
+ qs:[
+  [E("Una cifra del informe cambió de 12 a 21 sin autorización. ¿Qué propiedad se afectó?","A report figure changed from 12 to 21 without authorization. Which property was affected?"),[E("Confidencialidad","Confidentiality"),E("Integridad","Integrity"),E("Disponibilidad","Availability")],1,E("El contenido dejó de ser correcto. El archivo sigue privado y accesible.","The content is no longer correct. The file is still private and accessible.")],
+  [E("¿Qué protege principalmente una copia de respaldo?","What does a backup mainly protect?"),[E("Que nadie ajeno lea el archivo","That no outsider reads the file"),E("Que puedas recuperar la información si se pierde o se daña","That you can recover the information if it is lost or damaged"),E("Que el servicio de correo no se caiga","That the mail service does not go down")],1,E("Un respaldo ayuda a la disponibilidad y a recuperar una versión correcta, pero no limita quién lee.","A backup helps availability and recovering a correct version, but it does not limit who reads.")],
+  [E("¿Por qué la cuenta de correo y el servicio de correo son activos distintos?","Why are the email account and the mail service separate assets?"),[E("Porque los paga la misma empresa","Because the same company pays for them"),E("Porque la cuenta identifica a Alex y el servicio transporta el mensaje","Because the account identifies Alex and the service carries the message"),E("No son distintos","They are not different")],1,E("Si el servicio cae, una cuenta correcta no ayuda; si la cuenta se bloquea, el servicio sigue funcionando para otros.","If the service is down, a valid account does not help; if the account is locked, the service still works for others.")],
+  [E("El informe se compartió con un enlace abierto. ¿Qué puedes afirmar?","The report was shared with an open link. What can you claim?"),[E("Que alguien ya lo leyó","That someone has already read it"),E("Que una persona ajena podría leerlo; falta evidencia para confirmarlo","That an outsider could read it; evidence is needed to confirm it"),E("Que no hay ningún riesgo","That there is no risk")],1,E("Posible no es confirmado. El riesgo existe, pero el enlace por sí solo no prueba un acceso.","Possible is not confirmed. The risk exists, but the link alone does not prove an access.")],
+  [E("Después de aplicar una medida, ¿qué es el riesgo residual?","After applying a measure, what is residual risk?"),[E("El riesgo que queda","The risk that remains"),E("El riesgo que ya no existe","The risk that no longer exists"),E("El costo de la medida","The cost of the measure")],0,E("Ninguna medida elimina todo el riesgo. Lo que queda se acepta o se trata después.","No measure removes all risk. What remains is accepted or treated later.")]
+ ]
+},
+pro:{
+ title:E("Conexión profesional","Professional link"),
+ lead:E("Estas ideas son la base de dos dominios del CISSP y de las primeras categorías de NIST CSF 2.0. No necesitas memorizarlas; sirven para saber dónde profundizar.","These ideas are the base of two CISSP domains and of the first NIST CSF 2.0 categories. You do not need to memorize them; they show where to go deeper."),
+ head:[E("Concepto","Concept"),E("En palabras del curso","In the course's words"),E("Referencia","Reference")],
+ rows:[
+  [E("Confidencialidad","Confidentiality"),E("Mantener las restricciones autorizadas sobre quién accede y quién conoce la información.","Keeping authorized restrictions on who accesses and learns the information."),"FIPS 199 · NIST CSRC Glossary","https://csrc.nist.gov/glossary/term/confidentiality"],
+  [E("Integridad","Integrity"),E("Proteger la información frente a cambios o destrucción indebidos.","Protecting information against improper change or destruction."),"FIPS 199 · NIST CSRC Glossary","https://csrc.nist.gov/glossary/term/integrity"],
+  [E("Disponibilidad","Availability"),E("Acceso y uso oportunos y confiables para quien está autorizado.","Timely, reliable access and use for those authorized."),"FIPS 199 · NIST CSRC Glossary","https://csrc.nist.gov/glossary/term/availability"],
+  [E("Activo e inventario","Asset and inventory"),E("Saber qué existe, de qué depende cada actividad y quién responde por cada activo.","Knowing what exists, what each activity depends on and who answers for each asset."),"CISSP D2 · NIST CSF 2.0 ID.AM",""],
+  [E("Control y riesgo residual","Control and residual risk"),E("Una medida modifica el riesgo; lo que queda se acepta o se trata.","A measure modifies risk; what remains is accepted or treated."),"CISSP D1 · NIST SP 800-30 Rev. 1",""]
+ ]
+},
+foot:E("Siguiente: M02 · Datos y su ciclo de vida. Guarda tu inventario de L01A: seguirás el informe de Alex desde que se crea hasta que se elimina. Faro, sus personas y los dominios .example son ficticios.","Next: M02 · Data and its life cycle. Keep your L01A inventory: you will follow Alex's report from creation to deletion. Faro, its people and .example domains are fictional.")
+};
+
+const KEY="m01-v2";
+let S={lang:(document.documentElement.dataset.lang||"es"),done:{},inp:{},rev:{},fs:{},quiz:{},ans:{},caseIx:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+S.lang=document.documentElement.dataset.lang||S.lang;S.ans=S.ans||{};if(S.caseIx>1)S.caseIx=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=o=>o[S.lang];
+const $=id=>document.getElementById(id);
+const es=()=>S.lang==="es";
+
+function inventory(){return `<div class="screen" role="img" aria-label="${es()?"Inventario con dos filas resueltas":"Inventory with two rows solved"}"><div class="bar"><span>L01A · ${es()?"Inventario":"Inventory"}</span><span>${es()?"Entrega 17:00":"Due 17:00"}</span></div><div class="scroll"><table class="vt"><tr><th>${es()?"Activo":"Asset"}</th><th>${es()?"Tipo":"Type"}</th><th>${es()?"Consecuencia":"Consequence"}</th><th>${es()?"Propiedad":"Property"}</th></tr><tr class="hl"><td>${es()?"Informe":"Report"}</td><td>${es()?"Información":"Information"}</td><td>${es()?"Sin él no hay entrega":"No report, no delivery"}</td><td>A · I</td></tr><tr class="hl"><td>${es()?"Cuenta":"Account"}</td><td>${es()?"Identidad":"Identity"}</td><td>${es()?"Sin acceso no envía":"No access, no sending"}</td><td>A · C</td></tr><tr><td>${es()?"Portátil":"Laptop"}</td><td>?</td><td>?</td><td>?</td></tr><tr><td>${es()?"Servicio de correo":"Mail service"}</td><td>?</td><td>?</td><td>?</td></tr><tr><td>${es()?"Carpeta compartida":"Shared folder"}</td><td>?</td><td>?</td><td>?</td></tr></table></div></div>`}
+function screen(kind){
+ if(kind==="share")return `<div class="screen" role="img" aria-label="${es()?"Panel para compartir":"Sharing panel"}"><div class="bar"><span>${es()?"Clientes › Informe_Clientes.docx":"Clients › Client_Report.docx"}</span><span>15:20</span></div><div class="big">${es()?"Compartir":"Share"}</div><p>${es()?"Acceso general:":"General access:"} <span class="red">${es()?"Cualquier persona con el enlace · Lector":"Anyone with the link · Viewer"}</span></p><p>${es()?"Personas: Alex Rivera (propietario), Lucía Andrade":"People: Alex Rivera (owner), Lucía Andrade"}</p><p class="big" style="font-size:15px;margin-top:12px">${es()?"Actividad":"Activity"}</p><p>${es()?"hoy 15:12 · lector externo (externo@correo.example) abrió el archivo":"today 15:12 · external viewer (outsider@mail.example) opened the file"}</p></div>`;
+ if(kind==="versions")return `<div class="screen" role="img" aria-label="${es()?"Historial de versiones":"Version history"}"><div class="bar"><span>${es()?"Informe_Clientes.docx › Versiones":"Client_Report.docx › Versions"}</span></div><div class="scroll"><table class="vt"><tr><th>${es()?"Versión":"Version"}</th><th>${es()?"Hora":"Time"}</th><th>${es()?"Cuenta":"Account"}</th><th>${es()?"Cambio":"Change"}</th></tr><tr class="hl"><td>v4</td><td>14:05</td><td>${es()?"equipo (compartida)":"team (shared)"}</td><td class="red">${es()?"Clientes nuevos: 12 → 21":"New clients: 12 → 21"}</td></tr><tr><td>v3</td><td>11:30</td><td>Alex</td><td>${es()?"Conclusiones":"Conclusions"}</td></tr><tr><td>v2</td><td>${es()?"ayer":"yesterday"}</td><td>Alex</td><td>${es()?"Tabla de clientes":"Client table"}</td></tr></table></div></div>`;
+ return `<div class="screen" role="img" aria-label="${es()?"Página de estado":"Status page"}"><div class="bar"><span>estado.faro.example</span><span>16:45</span></div><div class="big">${es()?"Estado del servicio":"Service status"}</div><p>${es()?"Recepción de correo:":"Mail receiving:"} ${es()?"operativo":"operational"}</p><p class="red">${es()?"Envío de correo: interrupción desde las 16:42":"Mail sending: outage since 16:42"}</p><p>${es()?"Próxima actualización: 17:30":"Next update: 17:30"}</p><p class="note" style="color:#94a3b8">${es()?"Página ficticia para practicar.":"Fictional page for practice."}</p></div>`;
+}
+function reveal(id,h,s,e,r){return `<div class="reveal">${r>=1?`<p class="okm" style="background:var(--cyb);color:var(--cy)">${t(h)}</p>`:""}${r>=2?`<p class="okm">✓ ${t(s)}</p><p class="err"><b>${t(DATA.errW)}:</b> ${t(e)}</p>`:""}</div>`}
+function qblock(id,label,h,s,e,H,So){const r=S.rev[id]||0;return `<div class="q"><label for="${id}">${t(label)}</label><textarea id="${id}" data-inp="${id}"></textarea><div class="row"><button data-rev="${id}" data-lv="1">${t(H)}</button><button data-rev="${id}" data-lv="2" class="pri">${t(So)}</button></div>${reveal(id,h,s,e,r)}</div>`}
+
+function cq(id,q,solved,n){
+ const opts=q.k==="tf"?[{es:"Verdadero",en:"True"},{es:"Falso",en:"False"}]:q.o;
+ const ok=q.k==="tf"?(q.ok?0:1):q.ok;
+ const a=solved?ok:S.ans[id];
+ const tag=q.k==="tf"?(es()?"Verdadero o falso":"True or false"):(es()?"Opción múltiple · elige una":"Multiple choice · pick one");
+ let fb="";
+ if(a!==undefined){
+  const right=a===ok;
+  const head=solved?(es()?"Respuesta":"Answer"):(right?(es()?"✓ Correcto":"✓ Correct"):(es()?"✗ No es correcto. La respuesta es":"✗ Not correct. The answer is"));
+  const others=q.no?opts.map((o,j)=>j===ok||!q.no[j]||!t(q.no[j])?"":`<li><b>${t(o)}:</b> ${t(q.no[j])}</li>`).join(""):"";
+  fb=`<div class="reveal"><p class="${solved||right?"okm":"warn"}" style="margin:8px 0 6px"><b>${head}${!solved&&right?"":": "+t(opts[ok])}</b></p><p style="margin:0 0 6px"><b>${es()?"Por qué":"Why"}:</b> ${t(q.why)}</p>${others?`<p style="margin:6px 0 2px"><b>${es()?"Por qué no las otras":"Why not the others"}:</b></p><ul style="margin:0;padding-left:20px">${others}</ul>`:""}</div>`;
+ }
+ return `<div class="q"><p class="note" style="margin:0">${tag}</p>${q.ctx?`<p style="margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--cy);background:var(--cyb)"><b>${es()?"Situación":"Situation"}:</b> ${t(q.ctx)}</p>`:""}<h3 style="margin:8px 0 8px">${n}. ${t(q.q)}</h3>${opts.map((o,j)=>`<button class="opt ${a!==undefined&&j===ok?"good":""} ${a===j&&j!==ok?"bad":""}" ${solved||a!==undefined?"disabled":`data-ans="${id}" data-o="${j}"`}>${t(o)}</button>`).join("")}${fb}</div>`}
+function howBox(L){return `<div class="card" style="margin-top:16px;border-left:4px solid var(--cy)"><h3 style="margin-top:0">${t(L.howT)}</h3>${L.how.map(([h,b])=>`<p style="margin:8px 0"><b>${t(h)}:</b> ${t(b)}</p>`).join("")}</div>`}
+function score(qs,pre){const n=qs.filter((q,i)=>S.ans[pre+i]!==undefined).length;if(!n)return "";const ok=qs.filter((q,i)=>S.ans[pre+i]===(q.k==="tf"?(q.ok?0:1):q.ok)).length;return `<p class="okm" style="margin-top:12px">${es()?"Correctas":"Correct"}: ${ok}/${qs.length}${n<qs.length?(es()?` · faltan ${qs.length-n}`:` · ${qs.length-n} left`):""}</p>`}
+function render(){
+ document.documentElement.lang=S.lang;
+ $("bES").classList.toggle("on",es());$("bEN").classList.toggle("on",!es());
+ $("brandTxt").textContent=t(DATA.brand);$("h1").textContent=t(DATA.h1);$("intro").textContent=t(DATA.intro);
+ $("nav").innerHTML=DATA.nav.map(([id,l])=>`<a href="#${id}">${t(l)}</a>`).join("");
+ const A=DATA.labA,F=DATA.fs,B=DATA.labB,C=B.cases[S.caseIx],Q=DATA.quiz,P=DATA.pro;
+ $("app").innerHTML=`
+<section class="band" id="temas"><div class="wrap">
+ <h2>${t(DATA.topicsT)}</h2><p class="lead">${t(DATA.topicsL)}</p>
+ <div class="lessons" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${DATA.topics.map(([n,ti,id,er])=>`<div class="card"><span class="ts">${n}</span><h3>${t(ti)}</h3><p>${t(id)}</p><p class="err"><b>${t(DATA.errW)}:</b> ${t(er)}</p></div>`).join("")}</div>
+</div></section>
+<section class="band" id="lab-a"><div class="wrap">
+ <h2>${t(A.title)}</h2><p class="lead">${t(A.lead)}</p>
+ ${howBox(A)}
+ <div class="case" style="margin-top:16px">
+  <div style="align-self:start">${inventory()}</div>
+  <div class="card"><span class="ts">${es()?"Resuelto":"Solved"}</span><h3>${t(A.exT)}</h3><p class="note">${t(A.exL)}</p>${A.example.map((q,i)=>cq("ax_"+i,q,true,i+1)).join("")}</div>
+ </div>
+ <h3 style="margin-top:22px">${t(A.youT)}</h3>
+ <div class="grid2" style="margin-top:10px">${A.qs.map((q,i)=>`<div class="card">${cq("a_"+i,q,false,i+1)}</div>`).join("")}</div>
+ ${score(A.qs,"a_")}
+</div></section>
+<section class="band alt" id="prop"><div class="wrap">
+ <h2>${t(F.title)}</h2><p class="lead">${t(F.lead)}</p>
+ <div class="sort" style="margin-top:16px">${F.items.map(([ans,txt,why],i)=>{const g=S.fs[i];const st=g?(g===ans?"good":"bad"):"";const name=F.opts.find(o=>o[0]===ans)[1];return `<div class="it ${st}"><span>${t(txt)}</span><span class="row" style="margin:0">${F.opts.map(([v,l])=>`<button data-fs="${i}" data-v="${v}" class="${g===v?"on":""}">${t(l)}</button>`).join("")}</span>${g?`<span class="fb ${g===ans?"okm":"warn"}">${g===ans?"✓":"✗"} ${t(name)}. ${t(why)}</span>`:""}</div>`}).join("")}</div>
+ ${S.done.fs?`<p class="okm" style="margin-top:12px">${t(F.done)}</p>`:""}
+</div></section>
+<section class="band" id="lab-b"><div class="wrap">
+ <h2>${t(B.title)}</h2><p class="lead">${t(B.lead)}</p>
+ ${howBox(B)}
+ <div class="case" style="margin-top:16px">
+  <div style="align-self:start"><p>${t(B.exL)}</p>${screen("share")}</div>
+  <div class="card"><span class="ts">${es()?"Resuelto":"Solved"}</span><h3>${t(B.exT)}</h3>${B.example.map((q,i)=>cq("bx_"+i,q,true,i+1)).join("")}</div>
+ </div>
+ <h3 style="margin-top:22px">${t(B.youT)}</h3>
+ <div class="tabs" role="tablist">${B.cases.map((c,i)=>`<button role="tab" aria-selected="${i===S.caseIx}" data-case="${i}" class="${i===S.caseIx?"on":""}">${caseDone(i)?"✓ ":""}${t(c.name)}</button>`).join("")}</div>
+ <div class="case">
+  <div style="align-self:start"><p>${t(C.ctx)}</p>${screen(C.kind)}</div>
+  <div class="card">${C.qs.map((q,k)=>cq(`b${S.caseIx}_${k}`,q,false,k+1)).join("")}${score(C.qs,`b${S.caseIx}_`)}</div>
+ </div></div></section>
+<section class="band alt" id="quiz"><div class="wrap">
+ <h2>${t(Q.title)}</h2><p class="lead">${t(Q.lead)}</p>
+ <div class="grid2" style="margin-top:16px">${Q.qs.map(([q,opts,ok,why],i)=>{const a=S.quiz[i];return `<div class="card"><h3>${i+1}. ${t(q)}</h3>${opts.map((o,j)=>`<button class="opt ${a!==undefined&&j===ok?"good":""} ${a===j&&j!==ok?"bad":""}" data-q="${i}" data-o="${j}">${t(o)}</button>`).join("")}${a!==undefined?`<p class="note">${a===ok?"✓":"✗"} ${t(why)}</p>`:""}</div>`}).join("")}
+ <div class="card" style="display:grid;place-items:center;text-align:center"><div><div class="note">${t(Q.score)}</div><div style="font:800 clamp(40px,6vw,64px) 'Inter Tight',sans-serif">${Object.keys(S.quiz).filter(i=>S.quiz[i]===Q.qs[i][2]).length}/${Q.qs.length}</div></div></div></div>
+</div></section>
+<section class="band" id="pro"><div class="wrap">
+ <h2>${t(P.title)}</h2><p class="lead">${t(P.lead)}</p>
+ <div class="scroll" style="margin-top:12px"><table class="map stack"><thead><tr>${P.head.map(h=>`<th>${t(h)}</th>`).join("")}</tr></thead><tbody>${P.rows.map(([a,b,c,u])=>`<tr><td data-l="${t(P.head[0])}"><b>${t(a)}</b></td><td data-l="${t(P.head[1])}">${t(b)}</td><td data-l="${t(P.head[2])}">${u?`<a href="${u}" style="color:var(--cy)">${c}</a>`:c}</td></tr>`).join("")}</tbody></table></div>
+</div></section>`;
+ $("foot").textContent=t(DATA.foot);
+ document.querySelectorAll("[data-inp]").forEach(el=>{el.value=S.inp[el.dataset.inp]||""});
+ progress();addResets();
+}
+function caseDone(i){return DATA.labB.cases[i].qs.every((_,k)=>S.ans[`b${i}_${k}`]!==undefined)}
+function progress(){
+ S.done.la=DATA.labA.qs.every((_,k)=>S.ans["a_"+k]!==undefined);
+ S.done.lb=[0,1].every(caseDone);
+ S.done.fs=DATA.fs.items.every((x,i)=>S.fs[i]===x[0]);
+ S.done.qz=Object.keys(S.quiz).length===DATA.quiz.qs.length;
+ const ks=DATA.prog,n=ks.filter(([k])=>S.done[k]).length,p=n/ks.length;
+ $("pbar").style.width=(p*100)+"%";
+ $("plist").innerHTML=ks.map(([k,l])=>`<li class="${S.done[k]?"ok":""}">${t(l)}</li>`).join("");
+ $("ring").setAttribute("stroke-dasharray",`${(p*1005.3).toFixed(1)} 1006`);$("ring").style.opacity=n?1:0;
+ $("pct").textContent=`${n}/${ks.length} ${es()?"actividades":"activities"}`;
+ save();
+}
+document.addEventListener("input",e=>{const k=e.target.dataset.inp;if(k){S.inp[k]=e.target.value;save()}});
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset,y=window.scrollY;
+ const re=()=>rerender(b);
+ if(b.id==="bES"||b.id==="bEN"){S.lang=b.id==="bES"?"es":"en";render();return}
+ if(d.ans!==undefined){if(S.ans[d.ans]===undefined){S.ans[d.ans]=+d.o;re()}return}
+ if(d.case!==undefined){S.caseIx=+d.case;re();return}
+ if(d.rev){S.rev[d.rev]=Math.max(S.rev[d.rev]||0,+d.lv);re();return}
+ if(d.fs!==undefined){S.fs[d.fs]=d.v;re();return}
+ if(d.q!==undefined){if(S.quiz[d.q]===undefined){S.quiz[d.q]=+d.o;re()}return}
+});
+
+const RESET_AT=[["lab-a","labA","lab"],["prop","fs","ex"],["lab-b","labB","lab"],["quiz","quiz","quiz"]];
+const RESETS={labA:()=>{for(const k of Object.keys(S.ans))if(/^a_/.test(k))delete S.ans[k]},fs:()=>{S.fs={}},labB:()=>{for(const k of Object.keys(S.ans))if(/^b\d_/.test(k))delete S.ans[k]},quiz:()=>{S.quiz={}}};
+
+/* patch:v1 */
+const Lx=(es,en)=>({es,en});
+const L10N={reset:Lx("Reiniciar progreso","Reset progress"),sure:Lx("¿Seguro? Pulsa otra vez","Sure? Click again"),
+ lab:Lx("Reiniciar este laboratorio","Reset this lab"),ex:Lx("Reiniciar ejercicio","Reset exercise"),quiz:Lx("Repetir autoevaluación","Retake self-check"),
+ done:Lx("Listo: se borraron tus respuestas de esta sección.","Done: your answers for this section were cleared.")};
+const clearKeys=re=>{for(const o of [S.inp,S.rev])for(const k of Object.keys(o))if(re.test(k))delete o[k]};
+function anchorKey(b){if(b.id)return "#"+b.id;const d=b.dataset;return Object.keys(d).filter(k=>k!=="armed").map(k=>`[data-${k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())}="${d[k]}"]`).join("")||null}
+function rerender(b){const key=anchorKey(b),top=b.getBoundingClientRect().top;render();const nb=key&&document.querySelector(key);if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-top);try{nb.focus({preventScroll:true})}catch(e){}}}
+function addResets(){
+ const m=document.querySelector(".meter");
+ if(m&&!document.getElementById("resetAll")){const b=document.createElement("button");b.id="resetAll";b.style.marginTop="12px";m.appendChild(b)}
+ const ra=document.getElementById("resetAll");if(ra&&!ra.dataset.armed)ra.textContent=t(L10N.reset);
+ for(const [sec,key,label] of RESET_AT){const w=document.querySelector(`#${sec} .wrap`);if(!w)continue;
+  const r=document.createElement("div");r.className="row";r.style.marginTop="16px";
+  r.innerHTML=`<button data-reset="${key}">${t(L10N[label])}</button>`;w.appendChild(r)}
+ document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
+}
+function arm(b,run){if(b.dataset.armed){delete b.dataset.armed;run();return}
+ b.dataset.armed="1";b.textContent=t(L10N.sure);setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent=b.id==="resetAll"?t(L10N.reset):t(L10N[RESET_AT.find(x=>x[1]===b.dataset.reset)[2]])}},4000)}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="resetAll"){e.stopImmediatePropagation();arm(b,()=>{const lang=S.lang;S={lang,done:{},inp:{},rev:{},fs:{},quiz:{},ans:{},rub:{},caseIx:0};save();render();window.scrollTo(0,0)});return}
+ if(b.dataset.reset){e.stopImmediatePropagation();const k=b.dataset.reset;arm(b,()=>{RESETS[k]();save();render();
+  const nb=document.querySelector(`[data-reset="${k}"]`);if(nb){nb.insertAdjacentHTML("afterend",`<span class="note" role="status">${t(L10N.done)}</span>`);nb.scrollIntoView({block:"center"})}});return}
+},true);
+render();
+}
+</script>
+</body>
+</html>
